@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StepView · 한 단계씩</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:24px 16px 48px;max-width:576px;background:#f3f4ef;color:#17241e;font:16px/1.6 system-ui,sans-serif}
+header,nav{display:flex;align-items:center;justify-content:space-between;gap:8px}
+strong{font-size:25px;letter-spacing:-1px}small,p,a{font-size:14px;color:#496255}
+pre{background:#07140e;color:#99ff9b;border-radius:22px;padding:24px 6%;font:600 clamp(15px,4.5vw,23px)/1.65 system-ui;margin:20px 0 8px;white-space:pre-wrap;overflow-wrap:anywhere}
+progress{width:100%;accent-color:#188253;height:8px;display:block;margin-bottom:16px}
+button,select,textarea{font:inherit;border:1px solid #cad3cb;background:white;color:inherit;border-radius:12px;padding:11px}
+button{flex:1;cursor:pointer;font-weight:600}button:disabled{opacity:.45}
+#tap,#save{background:#116445;color:white;flex:2;border-color:transparent}
+textarea,#save{width:100%;margin-top:12px}h2{font-size:19px}section{margin-top:26px;border-top:1px solid #cad3cb;padding-top:10px}
+output{color:#a63217;display:block}footer{margin-top:20px}
+</style>
+<header><strong>StepView</strong><small id="status">G2 미리보기</small></header>
+<pre aria-live="polite"></pre>
+<progress></progress>
+<nav><button id="prev">이전</button><button id="tap">완료</button><button id="next">다음</button></nav>
+<p>안경에서 스크롤로 이동하고 탭으로 완료하거나 취소하세요. 두 번 탭하면 종료 메뉴가 열립니다.</p>
+<section>
+<header><h2>작업 순서</h2><select aria-label="예시 불러오기"><option value="">예시 선택</option><option>핸드드립</option><option>책상 정리</option><option>출장 준비</option></select></header>
+<textarea aria-label="단계 입력" rows="6"></textarea>
+<output role="alert"></output>
+<small>한 줄에 한 단계씩 최대 32자 · 60단계까지</small>
+<button id="save">이 순서로 처음부터 시작</button>
+<p>진행 상황은 이 기기에 저장됩니다. 새로 시작하면 기존 진행 상황을 덮어씁니다.</p>
+</section>
+<footer><a href="./glance.ehpk" download>G2 패키지 다운로드</a>　<a href="https://github.com/Heohobeom/g2-stepview">사용법과 소스 코드</a></footer>
+<script type="module" src="./main.js"></script>
+</html>
